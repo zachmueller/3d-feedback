@@ -1366,8 +1366,18 @@ async function actionPublish(event: any) {
   });
 }
 
+/**
+ * Whether reviewers may post feedback. Closed while this host is being replaced:
+ * existing threads stay readable, but nothing new is accepted. Checked before the
+ * body is even parsed, so a closed endpoint reads and writes nothing.
+ */
+export const COMMENTS_OPEN = false;
+
 /** Public comment submission. */
 async function actionComment(event: any) {
+  if (!COMMENTS_OPEN) {
+    return json(410, { error: 'Commenting is closed on this site.' });
+  }
   const body = parseBody(event);
   const slug = normalizeSlug(body.project ?? body.slug);
   const rev = parseRevision(body.revision ?? body.rev);

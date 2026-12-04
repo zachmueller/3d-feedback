@@ -840,6 +840,17 @@ describe('request authorization', () => {
     }
   });
 
+  // Commenting is switched off while this host is retired. The refusal comes
+  // before the body is read, so even a well-formed comment touches no S3.
+  it('refuses every comment while commenting is closed', async () => {
+    const res = await handler({
+      requestContext: { http: { path: '/comment' } },
+      body: JSON.stringify({ project: 'towel-clip', revision: 1, name: 'Sam', text: 'hi' }),
+    });
+    expect(res.statusCode).toBe(410);
+    expect(JSON.parse(res.body).error).toBe('Commenting is closed on this site.');
+  });
+
   it('404s an unknown action', async () => {
     const res = await handler(event('/nonsense', 'me@example.com'));
     expect(res.statusCode).toBe(404);

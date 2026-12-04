@@ -12,6 +12,12 @@ https://3d.zach.nz/towel-clip        the latest revision
 The workflow it exists for: iterate on a design in FreeCAD, publish a snapshot
 from the CLI, send the link, read the comments, iterate again.
 
+> **Commenting is closed.** This host is being retired in favour of a replacement,
+> so `POST /comment` answers 410 and the viewer shows a notice in place of the
+> form. Existing threads still display, and `/admin`'s feedback roll-up still
+> reads them. The switch is `COMMENTS_OPEN` in `lib/lambda/handler.ts`, plus the
+> `hidden` form in `viewer-app/index.html`.
+
 Reviewers need no account — they tumble/zoom/pan the model in the browser, snap to
 a side from the navigation cube, toggle individual parts of an assembly, step
 through earlier revisions, and leave feedback that can point at exactly the view

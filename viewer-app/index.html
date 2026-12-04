@@ -97,7 +97,11 @@
       <ul id="comments"></ul>
       <p id="commentsEmpty" class="empty">No comments on this revision yet.</p>
 
-      <form id="commentForm" autocomplete="on">
+      <!-- Commenting is closed while this host is being replaced (see COMMENTS_OPEN
+           in lib/lambda/handler.ts, which refuses posts). Existing threads above
+           still render. To reopen, remove this notice and the form's `hidden`. -->
+      <p id="commentsClosed" class="empty">Commenting is closed on this site.</p>
+      <form id="commentForm" class="hidden" autocomplete="on">
         <label for="commentName">Your name</label>
         <input id="commentName" name="name" type="text" maxlength="60" placeholder="Name" />
         <label for="commentText">Comment</label>
