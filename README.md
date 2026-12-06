@@ -18,6 +18,14 @@ from the CLI, send the link, read the comments, iterate again.
 > reads them. The switch is `COMMENTS_OPEN` in `lib/lambda/handler.ts`, plus the
 > `hidden` form in `viewer-app/index.html`.
 
+> **`3d.zach.nz` was released on 2026-12-07.** The name now belongs to the new
+> system, in a different AWS account, which owns its DNS records. This host runs
+> with `threedHost:domainEnabled` set to `false`, so it has no alias and no
+> certificate, and old revisions stay readable at its CloudFront address
+> (`https://d1xt7llfqzners.cloudfront.net/<project>/<rev>`). The `3d.zach.nz`
+> URLs and the custom-domain steps below describe how it used to run. Don't turn
+> the domain back on here: the name is no longer this host's.
+
 Reviewers need no account — they tumble/zoom/pan the model in the browser, snap to
 a side from the navigation cube, toggle individual parts of an assembly, step
 through earlier revisions, and leave feedback that can point at exactly the view
